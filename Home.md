@@ -1,16 +1,18 @@
 Welcome to the odoo-tutorial wiki!
 
 ```
+#Step1: Update the libs
 apt update
 
+#Step2: Install the needed libs
 apt install backup-manager certbot git libgeoip-dev libjpeg-dev libldap2-dev libsasl2-dev libxml2-dev libxslt1-dev nginx node-less npm poppler-utils postfix postgresql postgresql-server-dev-10 python-certbot-nginx python3-dev python-pip python-psycopg2 software-properties-common zlib1g-dev fontconfig xfonts-75dpi xfonts-base
 
-# Webkit
+#Step3: Install Webkit
 wget https://downloads.wkhtmltopdf.org/0.12/0.12.5/wkhtmltox_0.12.5-1.bionic_amd64.deb
 dpkg -i wkhtmltox_0.12.5-1.bionic_amd64.deb
 wkhtmltopdf -V
 
-# Add PostgreSQL user for Odoo
+#Step4: Add PostgreSQL user for Odoo
 su - postgres
 createuser -s -d odoo
 psql
@@ -21,15 +23,16 @@ psql -h localhost -U odoo template1
 \q
 exit
 
-# (as root) Add system user
+#Step5: (as root) Add system user
 adduser odoo
 pass: odoo
 
-# Download Odoo source code
+#Step6: Download Odoo source code
 cd /opt
 git clone https://github.com/ursais/template-project -b 11.0 odoo
+
+#Step7: Change the ownership to Odoo user and sync git repo
 chown -R odoo:odoo odoo
-apt install python3-virtualenv
 su - odoo
 cd /opt/odoo
 vi .gitmodules # (replace git@github.com: by https://github.com/)
@@ -37,23 +40,30 @@ git submodule sync
 git submodule update --init
 git status
 
+
+#Step8: Install virtual environment
+apt install python3-virtualenv
+
+#Step9: Activate the virtual environment and install all the required libs for Odoo with Odoo user
 python3 -m virtualenv -p /usr/bin/python3 env
 pip freeze
 . env/bin/activate
 pip freeze
-
 pip install -r requirements.txt
+
+#Step10: Execute/Install Odoo setup file
 cd odoo
 python setup.py install
 cd ..
 
+#Step11: Get Odoo filestore path
 # Start odoo
 pip freeze
 odoo
 ls /home/odoo/.local/share/Odoo/
-
 exit
 
+#Step12: Define Odoo config file
 # (as root)
 mkdir /etc/odoo
 vi /etc/odoo/odoo.conf
@@ -72,19 +82,21 @@ proxy_mode = True
 workers = 3
 xmlrpc_interface = 127.0.0.1
 
+#Step13: Copy config file as debug file and remove log parameter and set ownership to Odoo user
 cp /etc/odoo/odoo.conf /etc/odoo/debug.conf
 vi /etc/odoo/debug.conf # comment the logfile to get the logs in stdout
 mkdir /var/log/odoo
 chown -R odoo:odoo /etc/odoo
 chown -R odoo:odoo /var/log/odoo
 
-# Start Odoo manually
+#Step14: Start odoo manually using debug file
 su - odoo
 cd /opt/odoo
 . env/bin/activate
 odoo -c /etc/odoo/debug.conf
 
-# (as root) Start Odoo as a service
+
+#Step15: (as root) Start Odoo as a service
 vi /etc/systemd/system/odoo.service
 [Unit]
 Description=Odoo
@@ -106,7 +118,7 @@ systemctl status odoo
 systemctl enable odoo
 systemctl status odoo
 
-# Configure Nginx
+#Step16: Configure Nginx
 vi /etc/nginx/sites-available/odoo
 ## Odoo Backend ##
 upstream odooerp {
@@ -178,7 +190,7 @@ server {
     rewrite ^/.*$ https://$host$request_uri? permanent;
 }
 
-# Generate the SSL certificate
+#Step17: Generate the SSL certificate
 mkdir /etc/nginx/ssl
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
         -subj "/C=US/ST=CA/L=Los Angeles/O=IT/CN=68.183.161.193" \
