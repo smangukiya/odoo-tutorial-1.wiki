@@ -67,7 +67,7 @@ exit
 #Step12: Define Odoo config file
 # (as root)
 mkdir /etc/odoo
-vi /etc/odoo/odoo.conf
+vim /etc/odoo/odoo.conf
 [options]
 admin_passwd = admin
 addons_path = /opt/odoo/src/enterprise,/opt/odoo/odoo/addons,/opt/odoo/src/custom-addons
@@ -85,7 +85,7 @@ xmlrpc_interface = 127.0.0.1
 
 #Step13: Copy config file as debug file and remove log parameter and set ownership to Odoo user
 cp /etc/odoo/odoo.conf /etc/odoo/debug.conf
-vi /etc/odoo/debug.conf # comment the logfile to get the logs in stdout
+vim /etc/odoo/debug.conf # comment the logfile to get the logs in stdout
 mkdir /var/log/odoo
 chown -R odoo:odoo /etc/odoo
 chown -R odoo:odoo /var/log/odoo
@@ -98,7 +98,7 @@ odoo -c /etc/odoo/debug.conf
 
 
 #Step15: (as root) Start Odoo as a service
-vi /etc/systemd/system/odoo.service
+vim /etc/systemd/system/odoo.service
 [Unit]
 Description=Odoo
 
@@ -120,7 +120,7 @@ systemctl enable odoo
 systemctl status odoo
 
 #Step16: Configure Nginx
-vi /etc/nginx/sites-available/odoo
+vim /etc/nginx/sites-available/odoo
 ## Odoo Backend ##
 upstream odooerp {
     server 127.0.0.1:8069;
