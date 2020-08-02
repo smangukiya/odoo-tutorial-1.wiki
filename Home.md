@@ -121,75 +121,69 @@ systemctl status odoo
 
 #Step16: Configure Nginx
 vim /etc/nginx/sites-available/odoo
-## Odoo Backend ##
-upstream odooerp {
-    server 127.0.0.1:8069;
-}
-
-upstream odooim {
-    server 127.0.0.1:8072;
-}
-
-## https site##
 server {
-    listen      443 default_server;
-    server_name 68.183.161.193;
-    root        /usr/share/nginx/html;
-    index       index.html index.htm;
-    client_max_body_size 	20M;
+   listen 80;
+   server_name                167.71.187.36;
+   return 301                 https://$host$request_uri; # managed by Certbot SSL certificate
+}
 
-    # log files
-    access_log  /var/log/nginx/odoo.access.log;
-    error_log   /var/log/nginx/odoo.error.log;
-
-    # ssl files
+server {
+    listen 443 ssl;
     ssl on;
-    ssl_ciphers                 ALL:!ADH:!MD5:!EXPORT:!SSLv2:RC4+RSA:+HIGH:+MEDIUM;
-    ssl_protocols               TLSv1.2;
-    ssl_prefer_server_ciphers   on;
     ssl_certificate             /etc/nginx/ssl/odoo.crt;
     ssl_certificate_key         /etc/nginx/ssl/odoo.key;
+    server_name 167.71.187.36;
+    keepalive_timeout 60;
 
-    # proxy buffers
-    proxy_buffers 16 64k;
-    proxy_buffer_size 128k;
+    proxy_buffering off;
+    proxy_redirect http:// https://;
+    proxy_connect_timeout 60000;
+    proxy_send_timeout 60000;
+    proxy_read_timeout 60000;
 
-    ## odoo proxypass with https ##
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+
+    proxy_max_temp_file_size    1924m;
+    send_timeout                300;
+    client_max_body_size        500M;
+    client_body_timeout         300;
+
+    # limit ciphers
+    ssl_ciphers "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH";  # This will not work on IE6/WinXP or older browsers
+    ssl_protocols TLSv1.2;
+    ssl_prefer_server_ciphers on;
+
+    ssl_session_cache builtin:1000 shared:SSL:10m;
+    ssl_ecdh_curve secp384r1; # Requires nginx >= 1.1.0
+    ssl_session_tickets off; # Requires nginx >= 1.5.9
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+    add_header X-Frame-Options SAMEORIGIN;
+    add_header X-Content-Type-Options nosniff;
+
+    access_log            /var/log/nginx/access.log;
+    error_log             /var/log/nginx/error.log;
+
     location / {
-        proxy_pass  http://odooerp;
-        # force timeouts if the backend dies
-        proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504;
-        proxy_redirect off;
-
-        # set headers
-        proxy_set_header    Host            $host;
-        proxy_set_header    X-Real-IP       $remote_addr;
-        proxy_set_header    X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header    X-Forwarded-Proto https;
+      proxy_pass          http://localhost:8069;
     }
-
     location /longpolling {
-        proxy_pass  http://odooim;
+        proxy_pass http://127.0.0.1:8072;
     }
 
-    # cache some static data in memory for 60mins
-    location ~* /web/static/ {
+    location /web/static/ {
         proxy_cache_valid 200 60m;
         proxy_buffering on;
         expires 864000;
-        proxy_pass http://odooerp;
+        proxy_pass http://127.0.0.1:8069;
     }
+
 }
 
-## http redirects to https ##
-server {
-    listen      80;
-    server_name 68.183.161.193;
 
-    # Strict Transport Security
-    add_header Strict-Transport-Security max-age=2592000;
-    rewrite ^/.*$ https://$host$request_uri? permanent;
-}
 
 #Step17: Generate the SSL certificate
 mkdir /etc/nginx/ssl
