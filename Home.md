@@ -9,7 +9,7 @@ apt install backup-manager certbot git libgeoip-dev libjpeg-dev libldap2-dev lib
 
 #Step3: Install Webkit
 wget https://downloads.wkhtmltopdf.org/0.12/0.12.5/wkhtmltox_0.12.5-1.bionic_amd64.deb (old)
-wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6-1/wkhtmltox_0.12.6-1.bionic_amd64.deb (new)
+wget https://github.com/wkhtmltopdf/wkhtmltopdf/releases/download/0.12.5/wkhtmltox_0.12.5-1.bionic_amd64.deb (new)
 dpkg -i wkhtmltox_0.12.5-1.bionic_amd64.deb
 wkhtmltopdf -V
 
