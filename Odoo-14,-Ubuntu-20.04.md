@@ -40,6 +40,7 @@ Set as Sudo User: usermod -aG sudo odoo
 #Step6: Download Odoo source code
 cd /opt
 git clone https://www.github.com/odoo/odoo --depth 1 -b 14.0 odoo
+[REF: https://linuxize.com/post/how-to-install-odoo-14-on-ubuntu-20-04/]
 
 #Step7: Change the ownership to Odoo user and sync git repo
 chown -R odoo:odoo odoo
