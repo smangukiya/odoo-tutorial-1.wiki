@@ -35,10 +35,11 @@ exit
 #Step5: (as root) Add system user
 adduser odoo
 pass: odoo
+Set as Sudo User: usermod -aG sudo odoo
 
 #Step6: Download Odoo source code
 cd /opt
-git clone https://github.com/ursais/template-project -b 11.0 odoo
+git clone https://www.github.com/odoo/odoo --depth 1 -b 14.0 odoo
 
 #Step7: Change the ownership to Odoo user and sync git repo
 chown -R odoo:odoo odoo
