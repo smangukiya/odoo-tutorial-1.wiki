@@ -21,6 +21,7 @@ Enter the new value, or press ENTER for the default
     Home Phone []:
     Other []:
 Is the information correct? [Y/n]
+
 2. Add the new user to the sudo group
 By default on Ubuntu systems, members of the group sudo are granted with sudo access. To add the user you created to the sudo group use the usermod command:
 
