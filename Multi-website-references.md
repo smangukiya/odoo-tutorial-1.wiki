@@ -1,0 +1,1 @@
+https://www.odoo.com/fr_FR/forum/aide-1/how-to-configure-a-multi-website-domain-site-126499
