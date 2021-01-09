@@ -30,3 +30,11 @@
 
 *    Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
 *    Donating to EFF:                    https://eff.org/donate-le
+
+
+
+
+
+Another example:
+sudo certbot --nginx -d erp.conicalpharmaceuticals.com
+sudo certbot renew --dry-run
