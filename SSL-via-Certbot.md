@@ -1,13 +1,13 @@
 * root@ymc:~# sudo certbot --nginx -d california.yourmedcart.com --noninteractive --agree-tos --email yourmedcart@gmail.com --redirect
-Saving debug log to /var/log/letsencrypt/letsencrypt.log
-Plugins selected: Authenticator nginx, Installer nginx
-Obtaining a new certificate
-Performing the following challenges:
-http-01 challenge for california.yourmedcart.com
-Waiting for verification...
-Cleaning up challenges
-Deploying Certificate to VirtualHost /etc/nginx/sites-enabled/odoo2
-Redirecting all traffic on port 80 to ssl in /etc/nginx/sites-enabled/odoo2
+* * Saving debug log to /var/log/letsencrypt/letsencrypt.log
+* * Plugins selected: Authenticator nginx, Installer nginx
+* * Obtaining a new certificate
+* * Performing the following challenges:
+* * http-01 challenge for california.yourmedcart.com
+* * Waiting for verification...
+* * Cleaning up challenges
+* * Deploying Certificate to VirtualHost /etc/nginx/sites-enabled/odoo2
+* * Redirecting all traffic on port 80 to ssl in /etc/nginx/sites-enabled/odoo2
 
 * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 * Congratulations! You have successfully enabled
