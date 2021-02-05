@@ -38,3 +38,8 @@
 Another example:
 sudo certbot --nginx -d erp.conicalpharmaceuticals.com
 sudo certbot renew --dry-run
+
+
+
+Another example
+sudo certbot --nginx -d erptechbook.com
