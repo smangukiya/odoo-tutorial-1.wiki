@@ -43,3 +43,9 @@ sudo certbot renew --dry-run
 
 Another example
 sudo certbot --nginx -d erptechbook.com
+
+
+
+
+Reference:
+https://medium.com/@othmane.ghandi/running-odoo-in-https-using-nginx-certbot-90ef2f3e5ccb
