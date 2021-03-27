@@ -12,14 +12,6 @@ All renewal attempts failed. The following certs could not be renewed:
 **          (The test certificates above have not been saved.)
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 1 renew failure(s), 0 parse failure(s)
-
-
-
-
-
-SOLUTION
-I deleted the AAAA (IPv6) record in my domain.
-
 IMPORTANT NOTES:
  - The following errors were reported by the server:
 
@@ -30,3 +22,10 @@ IMPORTANT NOTES:
    [2a02:4780:1:276:0:1d0f:c3ab:2]: "<html>\r\n<head><title>404 Not
    Found</title></head>\r\n<body>\r\n<center><h1>404 Not
    Found</h1></center>\r\n<hr><center>openresty</cente"
+
+
+
+
+### SOLUTION
+I deleted the AAAA (IPv6) record in my domain.
+
