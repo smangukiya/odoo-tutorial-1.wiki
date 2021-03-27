@@ -1,0 +1,1 @@
+sudo certbot renew --cert-name <domain> --dry-run
