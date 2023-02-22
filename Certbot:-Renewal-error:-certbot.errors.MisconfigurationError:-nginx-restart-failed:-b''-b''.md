@@ -12,4 +12,4 @@ www-data  7476  7466  0 Mar19 ?        00:00:30 nginx: worker process
 root     32666 32113  0 02:11 pts/0    00:00:00 grep --color=auto nginx
 root@ymc:/etc/nginx/sites-enabled# vim /run/nginx.pid
 
-root@ymc:/etc/nginx/sites-enabled# sudo certbot renew --cert-name Arizona.<DNS>.com --dry-run
+root@ymc:/etc/nginx/sites-enabled# sudo certbot renew --cert-name Arizona.DNS.com --dry-run
