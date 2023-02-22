@@ -1,4 +1,4 @@
-# Pavlov Media - Odoo Project
+# <NAME> - Odoo Project
 
 # Table of Contents
 * [Installing](#Installing)
@@ -11,7 +11,7 @@
 * [Deploying](#Deploying)
 
 
-Repository for the Pavlov Media Odoo project.
+Repository for the <NAME> project.
 
 # Installing
 
@@ -44,13 +44,13 @@ Go to https://localhost:8069
 
 * Create a new branch in src/<repo> and add your module
 * Commit your changes and push your module to the public repo
-* In Github (http://github.com/ursais/repo), create a pull request against the public repository
+* In Github (http://github.com/<NAME>/repo), create a pull request against the public repository
 * Commit, push and create a pull request against `OCA/12.0`
 
 ### In the main repo
 
 * Add your pull request in `/repos.yml`
-* Add your module as a dependency of the appropriate `pavlov_media_` module
+* Add your module as a dependency of the appropriate `<NAME>_` module
 * Update the file of the next release in `/ansible`
 * Run
 ```shell script
@@ -60,4 +60,4 @@ gitaggregate -c repos.yml -p -j 5
 
 # Deploying
 
-Please refer to the [project documentation](https://wiki.opensourceintegrators.com/pav/index.php?title=Category:Releases).
+Please refer to the [project documentation](<NAME>).
