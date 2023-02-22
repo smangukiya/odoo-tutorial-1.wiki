@@ -34,7 +34,7 @@ Go to https://localhost:8069
 ## Private module
 
 * Create a new branch and add your module in src/custom-addons
-* Add your module as a dependency of the appropriate `pavlov_media_` module
+* Add your module as a dependency of the appropriate `name_` module
 * Update the file of the next release in `/ansible`
 * Commit, push and create a pull request against the `develop` branch
 
