@@ -30,7 +30,7 @@ pass: odoo
 
 #Step6: Download Odoo source code
 cd /opt
-git clone https://github.com/ursais/template-project -b 11.0 odoo
+git clone https://github.com/name/template-proj -b 11.0 odoo
 
 #Step7: Change the ownership to Odoo user and sync git repo
 chown -R odoo:odoo odoo
