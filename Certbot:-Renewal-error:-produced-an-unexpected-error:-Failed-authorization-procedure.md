@@ -18,7 +18,7 @@ IMPORTANT NOTES:
    Domain: <website name>
    Type:   unauthorized
    Detail: Invalid response from
-   http://california.yourmedcart.com/.well-known/acme-challenge/nmK7Q85mLoxNTl2Pp_Rjr6PKcH3Yt1PPzipv6AxBJT0
+   http://<website name>/.well-known/acme-challenge/nmK7Q85mLoxNTl2Pp_Rjr6PKcH3Yt1PPzipv6AxBJT0
    [2a02:4780:1:276:0:1d0f:c3ab:2]: "<html>\r\n<head><title>404 Not
    Found</title></head>\r\n<body>\r\n<center><h1>404 Not
    Found</h1></center>\r\n<hr><center>openresty</cente"
