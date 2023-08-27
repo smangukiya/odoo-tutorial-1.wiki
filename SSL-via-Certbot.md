@@ -1,4 +1,4 @@
-* root@ymc:~# sudo certbot --nginx -d california.yourmedcart.com --noninteractive --agree-tos --email yourmedcart@gmail.com --redirect
+* root@ymc:~# sudo certbot --nginx -d california.yourmedcart.com --noninteractive --agree-tos --email <user email address> --redirect
 * * Saving debug log to /var/log/letsencrypt/letsencrypt.log
 * * Plugins selected: Authenticator nginx, Installer nginx
 * * Obtaining a new certificate
@@ -11,17 +11,17 @@
 
 * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 * Congratulations! You have successfully enabled
-* https://california.yourmedcart.com
+* https://<website name>
 
 * You should test your configuration at:
-* https://www.ssllabs.com/ssltest/analyze.html?d=california.yourmedcart.com
+* https://www.ssllabs.com/ssltest/analyze.html?d=<website name>
 * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 * IMPORTANT NOTES:
 *  - Congratulations! Your certificate and chain have been saved at:
-*    /etc/letsencrypt/live/california.yourmedcart.com/fullchain.pem
+*    /etc/letsencrypt/live/<website name>/fullchain.pem
 *    Your key file has been saved at:
-*    /etc/letsencrypt/live/california.yourmedcart.com/privkey.pem
+*    /etc/letsencrypt/live/<website name>/privkey.pem
 *    Your cert will expire on 2021-03-13. To obtain a new or tweaked
 *    version of this certificate in the future, simply run certbot again
 *    with the "certonly" option. To non-interactively renew *all* of
@@ -36,13 +36,13 @@
 
 
 Another example:
-sudo certbot --nginx -d erp.conicalpharmaceuticals.com
+sudo certbot --nginx -d <website name>
 sudo certbot renew --dry-run
 
 
 
 Another example
-sudo certbot --nginx -d erptechbook.com
+sudo certbot --nginx -d <website name>
 
 
 
