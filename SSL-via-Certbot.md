@@ -1,4 +1,4 @@
-* root@ymc:~# sudo certbot --nginx -d california.yourmedcart.com --noninteractive --agree-tos --email <user email address> --redirect
+* root@ymc:~# sudo certbot --nginx -d <website name> --noninteractive --agree-tos --email <user email address> --redirect
 * * Saving debug log to /var/log/letsencrypt/letsencrypt.log
 * * Plugins selected: Authenticator nginx, Installer nginx
 * * Obtaining a new certificate
